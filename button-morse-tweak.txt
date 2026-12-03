@@ -1,0 +1,9 @@
+//stuff I added to the morse decode sketch to work better with the manual button triggering
+// globals
+int keyPin = 2, tonePin = 9; bool keyed = false;
+// setup()
+pinMode(keyPin, INPUT_PULLUP);
+// top of loop()
+bool pressed = (digitalRead(keyPin) == LOW);
+if (pressed && !keyed)  { tone(tonePin, 558); keyed = true; }
+if (!pressed && keyed)  { noTone(tonePin);   keyed = false; }
